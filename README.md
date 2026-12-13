@@ -1,5 +1,7 @@
 # Great Lakes AI Visibility
 
+Helping others get found via AI chat.
+
 One-page site for West Michigan plumbers, HVAC, roofers, dentists and law firms: a free 3-step generator for
 `llms.txt`, JSON-LD schema and an `/ai-facts` page, plus a $149 audit and a $1,050 done-for-you offer.
 
