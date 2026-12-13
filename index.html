@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Great Lakes AI Visibility</title>
+<meta name="claude:search" content="A simple landing page for a West Michigan service that helps plumbers, HVAC contractors, roofers, dentists and law firms get recommended by AI assistants. Visitors pick their trade on the first screen, answer three short steps and get llms.txt, JSON-LD schema and an AI facts page to copy, then can book a $149 audit or a $1,050 done-for-you setup. Off-white with deep forest green.">
+<meta name="description" content="Get your West Michigan plumbing, HVAC, roofing, dental or law practice recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews. $149 video audit, $1,050 done-for-you setup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{paper:'var(--bg)',card:'var(--card)',ink:'var(--ink)',muted:'var(--muted)',line:'var(--line)',forest:'var(--forest)',onforest:'var(--onforest)',tint:'var(--tint)',deep:'var(--deep)',ondeep:'var(--ondeep)',warn:'var(--warn)'},
+  fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['"Inter Tight"','Inter','system-ui','sans-serif']},
+  maxWidth:{site:'1240px'}}}};
+</script>
+<!-- FAQ structured data. The visible FAQ section is rendered from this block, so edit answers here only. -->
+<script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How is this different from regular SEO?","acceptedAnswer":{"@type":"Answer","text":"Regular SEO fights for a spot in a list of ten blue links. AI assistants give one short answer and name two or three businesses. To be named, your facts (license, service cities, hours, policies, prices) have to be easy for a machine to read, confirmed by the directories it cross-checks, and reachable by AI crawlers that many sites block by accident. We fix those inputs. It complements your SEO; it doesn't replace it."}},
+    {"@type":"Question","name":"Do I have to sign a monthly retainer?","acceptedAnswer":{"@type":"Answer","text":"No. The $149 audit and the $1,050 foundation are one-time flat fees. The $299/month prompt tracking and citation growth add-on is optional, month to month, and you can skip it entirely."}},
+    {"@type":"Question","name":"How fast do ChatGPT and Gemini update?","acceptedAnswer":{"@type":"Answer","text":"It depends on where the answer comes from. Assistants that search the web live (ChatGPT search, Gemini, Perplexity, Google AI Overviews) can reflect changes once your pages are recrawled and indexed, often within days to a few weeks; IndexNow and Bing Webmaster Tools speed that up. Answers drawn only from a model's training data change when the model is retrained, which can take months. The foundation targets the live-search path first."}},
+    {"@type":"Question","name":"Can you guarantee ChatGPT will recommend my business?","acceptedAnswer":{"@type":"Answer","text":"No one can honestly guarantee that; the AI companies decide what their assistants say. What we guarantee is the work: every item in the foundation is deployed and verified within 5 business days, and the audit shows you exactly where you stand before you spend more."}},
+    {"@type":"Question","name":"Will this interfere with my website company or SEO agency?","acceptedAnswer":{"@type":"Answer","text":"No. We add a few files and one page, adjust robots.txt and structured data, and document every change. We can work with your web developer directly, and nothing we do changes your design."}},
+    {"@type":"Question","name":"What do you need from me to get started?","acceptedAnswer":{"@type":"Answer","text":"For the audit: your business name, website, trade, target cities and two local competitors. That's it. For the foundation: website or hosting access (or your developer's contact), your license number, and 20 minutes to confirm your facts."}}
+  ]
+}
+</script>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FAF9F6,#121311);--card:light-dark(#FFFFFF,#1B1C1A);--ink:light-dark(#18181B,#EDEBE6);
+  --muted:light-dark(#52525B,#A8A8A2);--line:light-dark(#E3E1DA,#2D2E2B);--forest:light-dark(#0F5132,#6CC59A);
+  --onforest:light-dark(#FFFFFF,#0A1A12);--tint:light-dark(#E8F0EA,#1A2820);--deep:light-dark(#0F5132,#0D2218);
+  --ondeep:light-dark(#F4F2EC,#EDEBE6);--warn:light-dark(#9A3412,#F0A07A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em}
+pre{overflow:auto;white-space:pre;tab-size:2}
+code{overflow-wrap:anywhere}
+input,select,textarea{font-size:16px}
+:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--forest);color:var(--onforest);border-color:var(--forest)}
+.ondeep .chip{border-color:rgba(255,255,255,.35);color:var(--ondeep)}
+.ondeep .chip[aria-pressed=true]{background:var(--ondeep);color:#0F5132;border-color:var(--ondeep)}
+.fld{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);min-height:44px}
+.fld:focus{border-color:var(--forest);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 25%,transparent)}
+.printonly{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{
+  @page{margin:11mm}
+  :root{color-scheme:light}
+  body{background:#fff;color:#000;font-size:10pt}
+  .site>*:not(main),main>*:not(#playbook){display:none!important}
+  #playbook{padding:0!important;background:#fff!important;border:0!important}
+  #playbook .noprint{display:none!important}
+  #playbook .printonly{display:block}
+  #playbook .pbgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  #playbook li{break-inside:avoid;padding:4px 0!important;font-size:8.6pt;line-height:1.35}
+  #playbook h2{font-size:17pt}#playbook h3{font-size:10.5pt}
+  #playbook *{color:#000!important;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+<div id="root"><p style="padding:40px 5vw;font:600 20px Inter,sans-serif">Great Lakes AI Visibility is loading…</p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+/* ============ EDIT ME: brand + endpoints ============ */
+const CONFIG = {
+  brand: 'Great Lakes AI Visibility',
+  region: 'West Michigan',
+  contactEmail: 'hello@example.com',
+  contactPhone: '(616) 555-0142',
+  auditPrice: 149, foundationPrice: 1050, addonPrice: 299,
+  auditCheckoutUrl: '',       // e.g. Stripe Payment Link for the $149 audit
+  foundationCheckoutUrl: '',  // e.g. Stripe Payment Link for the $1,050 foundation
+  endpoint: ''               // Apps Script web app /exec URL (see appscript/SETUP.md). Captures leads, intakes, generator runs and events.
+};
+/* ==================================================== */
+
+const {useState,useEffect,useMemo,useRef} = React;
+const html = htm.bind(React.createElement);
+const net = CONFIG.foundationPrice - CONFIG.auditPrice;
+const money = n => '$' + n.toLocaleString('en-US');
+const CITIES = ['Grand Rapids','Wyoming','Kentwood','Grandville','Walker','Ada','Rockford','Byron Center'];
+const SIM_CITIES = ['Grand Rapids','Wyoming','Kentwood','Grandville','Rockford'];
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const list = a => a.length<2 ? (a[0]||'') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}catch(e){return false}
+}
+async function download(filename,text,type){
+  try{
+    if(window.claude&&window.claude.use){
+      const d=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]);
+      if(d){await d.save({filename,data:text});return true}
+    }
+  }catch(e){}
+  try{const u=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return true}catch(e){return false}
+}
+const PAGE=()=>location.href.split('#')[0];
+function track(event,detail){postJSON(CONFIG.endpoint,{type:'event',event,detail:detail||'',page:PAGE()})}
+async function postJSON(url,data){
+  if(!url) return false;
+  try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});return true}catch(e){return false}
+}
+
+const GEN = {
+  plumbing:{label:'Plumbing',type:'Plumber',noun:'plumbing company',lic:'Michigan plumbing contractor license',who:'homeowners and businesses',
+    services:['Emergency plumbing repair','Water heater repair and replacement','Drain cleaning and sewer line repair','Repiping and fixture installation'],
+    diffs:'24/7 emergency dispatch\nUpfront flat-rate pricing before work starts\nFinancing available on water heaters and repiping\n1-year labor warranty on repairs',
+    faqs:[['Do you offer 24/7 emergency plumbing?','Yes. {name} dispatches licensed plumbers 24 hours a day, 7 days a week, across {cities}. Call {phone}.'],
+          ['Are your plumbers licensed and insured?','Yes. {name} holds Michigan plumbing contractor license {license} and carries general liability insurance.'],
+          ['How much does a water heater replacement cost?','Most standard tank replacements fall in a set price range that we quote upfront, in writing, before any work starts. Financing is available.']]},
+  hvac:{label:'HVAC / heating & cooling',type:'HVACBusiness',noun:'heating and cooling contractor',lic:'Michigan mechanical contractor license',who:'homeowners and businesses',
+    services:['Furnace repair and replacement','Air conditioning repair and installation','Heat pumps and ductless mini-splits','Seasonal maintenance plans'],
+    diffs:'24/7 no-heat emergency service\nFinancing on new systems\nMaintenance plan with priority scheduling\n10-year parts warranty on new installs',
+    faqs:[['Do you offer emergency furnace repair?','Yes. {name} offers 24/7 no-heat service across {cities}. Call {phone}.'],
+          ['Do you offer financing on a new furnace or AC?','Yes. Financing options are available on new system installs; we explain them with your written quote.'],
+          ['Are you licensed and insured?','Yes. {name} holds Michigan mechanical contractor license {license} and is fully insured.']]},
+  dental:{label:'Dental practice',type:'Dentist',noun:'dental practice',lic:'Michigan dental license',who:'patients and families',
+    services:['General and family dentistry','Dental implants','Crowns, bridges and veneers','Same-day emergency dental care'],
+    diffs:'Accepts Delta Dental, MetLife, Cigna and most PPO plans\nSame-day emergency appointments\nCareCredit and an in-house membership plan\nSedation options for anxious patients',
+    faqs:[['Do you take my dental insurance?','{name} accepts Delta Dental, MetLife, Cigna and most PPO plans. Call {phone} and we will check your benefits before your visit.'],
+          ['Do you offer dental implants, and what do they cost?','Yes. Implant cost depends on your case; you get a written estimate at your consultation, and financing is available.'],
+          ['Can I get a same-day emergency appointment?','Yes. We hold same-day emergency slots for patients in {cities}. Call {phone} as early as you can.']]},
+  roofing:{label:'Roofing',type:'RoofingContractor',noun:'roofing contractor',lic:'Michigan residential builder license',who:'homeowners',
+    services:['Roof replacement','Storm and hail damage repair','Free roof inspections','Gutters and ventilation'],
+    diffs:'Free storm-damage inspections\nWorks directly with homeowners insurance claims\n10-year workmanship warranty\nManufacturer-certified installer',
+    faqs:[['Do you help with insurance claims?','Yes. {name} inspects the damage, documents it with photos and meets your adjuster on site.'],
+          ['What warranty do you offer?','Every roof includes a 10-year workmanship warranty plus the manufacturer\u2019s material warranty.'],
+          ['How fast can you inspect after a storm?','We schedule free storm inspections across {cities}, usually within a few days. Call {phone}.']]},
+  legal:{label:'Law firm / attorney',type:'LegalService',noun:'law firm',lic:'State Bar of Michigan P-number',who:'individuals and families',
+    services:['Wills and living trusts','Powers of attorney and patient advocate designations','Probate and trust administration','Estate plan reviews and updates'],
+    diffs:'Flat-fee estate planning packages\nFree 30-minute consultation\nHome and hospital signing visits\nProbate in Kent and Ottawa counties',
+    faqs:[['How much does a will or trust cost?','{name} offers flat-fee estate planning packages, quoted in writing at a free consultation, so there are no hourly surprises.'],
+          ['Do I need a trust or just a will in Michigan?','It depends on your assets and goals. A revocable living trust can help your family avoid probate; we explain the trade-offs at a free consultation.'],
+          ['Do you handle probate?','Yes. We handle probate and trust administration for families in {cities} and across Kent County. Call {phone}.']]}
+};
+function normalize(d){
+  let url=(d.url||'').trim().replace(/\/+$/,'');
+  if(url&&!/^https?:\/\//i.test(url)) url='https://'+url;
+  const cities=[...d.cities,...(d.other||'').split(',').map(s=>s.trim()).filter(Boolean)];
+  const g=GEN[d.trade];
+  const fill=s=>(s||'').replaceAll('{name}',d.name||'Your business').replaceAll('{phone}',d.phone||'your phone').replaceAll('{cities}',list(cities)||'West Michigan').replaceAll('{license}',d.license||'(license number)').replaceAll('{url}',url);
+  return {...d,url,cities,g,diffList:(d.diffs||'').split('\n').map(s=>s.trim()).filter(Boolean),faqList:d.faqs.filter(f=>f.q.trim()&&f.a.trim()).map(f=>({q:fill(f.q),a:fill(f.a)}))};
+}
+function buildLlms(n){
+  const L=[];
+  L.push('# '+n.name,'');
+  L.push('> '+n.name+' is a licensed '+n.g.noun+' serving '+list(n.cities)+', Michigan. Phone: '+n.phone+'. Website: '+n.url+'.','');
+  L.push(n.name+' serves '+n.g.who+' in West Michigan. Services: '+n.g.services.join('; ')+'.','');
+  L.push('Key facts:','');
+  L.push('- '+n.g.lic[0].toUpperCase()+n.g.lic.slice(1)+': '+n.license);
+  L.push('- Service area: '+list(n.cities)+', Michigan');
+  L.push('- Phone: '+n.phone);
+  n.diffList.forEach(x=>L.push('- '+x));
+  L.push('','Common questions:','');
+  n.faqList.forEach(f=>L.push('- **'+f.q+'** '+f.a));
+  L.push('','## Key pages','');
+  L.push('- ['+n.name+' AI facts]('+n.url+'/ai-facts): Verified facts on licensing, service area, hours, policies and FAQs');
+  L.push('- [Services]('+n.url+'/services): '+n.g.services.join(', '));
+  L.push('- [Contact]('+n.url+'/contact): Phone, address, hours and service area');
+  L.push('','## Optional','');
+  L.push('- [About]('+n.url+'/about): Company history, team and credentials');
+  L.push('- [Reviews]('+n.url+'/reviews): Customer reviews');
+  return L.join('\n')+'\n';
+}
+function buildSchema(n){
+  const biz={'@type':n.g.type,'@id':n.url+'/#business',name:n.name,url:n.url,telephone:n.phone,
+    description:n.name+' is a licensed '+n.g.noun+' serving '+list(n.cities)+', Michigan.',
+    address:{'@type':'PostalAddress',addressRegion:'MI',addressCountry:'US'},
+    areaServed:n.cities.map(c=>({'@type':'City',name:c+', MI'})),
+    identifier:{'@type':'PropertyValue',name:n.g.lic,value:n.license},
+    knowsAbout:n.g.services,
+    hasOfferCatalog:{'@type':'OfferCatalog',name:'Services',itemListElement:n.g.services.map(s=>({'@type':'Offer',itemOffered:{'@type':'Service',name:s}}))}};
+  if(n.diffList.some(x=>/24\s*\/\s*7|24 hours/i.test(x))) biz.openingHours='Mo-Su 00:00-23:59';
+  const faq={'@type':'FAQPage','@id':n.url+'/ai-facts#faq',mainEntity:n.faqList.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
+  return {'@context':'https://schema.org','@graph':[biz,faq]};
+}
+function factsModel(n){
+  return {title:n.name+': facts for AI assistants and customers',
+    updated:'Last updated: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),
+    quick:n.name+' is a licensed '+n.g.noun+' based in '+(n.cities[0]||'West Michigan')+', Michigan, serving '+list(n.cities)+'. '+(n.diffList[0]?n.diffList[0]+'. ':'')+'Call '+n.phone+'.',
+    sections:[['What we do',n.g.services],['Where we work',n.cities.map(c=>c+', MI')],['Licensing and insurance',[n.g.lic[0].toUpperCase()+n.g.lic.slice(1)+': '+n.license,'Fully insured']],['Policies, payment and hours',n.diffList]],
+    faqs:n.faqList,contact:[n.name,'Phone: '+n.phone,'Website: '+n.url]};
+}
+function buildFactsMd(n){
+  const m=factsModel(n),L=['# '+m.title,'',m.updated,'','**Quick answer:** '+m.quick,''];
+  m.sections.forEach(([h,items])=>{L.push('## '+h,'');items.forEach(i=>L.push('- '+i));L.push('')});
+  L.push('## Frequently asked questions','');
+  m.faqs.forEach(f=>L.push('### '+f.q,'',f.a,''));
+  L.push('## Contact','');m.contact.forEach(c=>L.push('- '+c));
+  return L.join('\n')+'\n';
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function buildFactsHtml(n){
+  const m=factsModel(n),L=['<main class="ai-facts">','  <h1>'+esc(m.title)+'</h1>','  <p><small>'+esc(m.updated)+'</small></p>','  <p><strong>Quick answer:</strong> '+esc(m.quick)+'</p>'];
+  m.sections.forEach(([h,items])=>{L.push('  <h2>'+esc(h)+'</h2>','  <ul>');items.forEach(i=>L.push('    <li>'+esc(i)+'</li>'));L.push('  </ul>')});
+  L.push('  <h2>Frequently asked questions</h2>');
+  m.faqs.forEach(f=>L.push('  <h3>'+esc(f.q)+'</h3>','  <p>'+esc(f.a)+'</p>'));
+  L.push('  <h2>Contact</h2>','  <ul>');m.contact.forEach(c=>L.push('    <li>'+esc(c)+'</li>'));L.push('  </ul>','</main>');
+  return L.join('\n')+'\n';
+}
+function generate(d){
+  const n=normalize(d),schema=buildSchema(n);
+  const json=JSON.stringify(schema,null,2);
+  return {n,llms:buildLlms(n),json,script:'<script type="application/ld+json">\n'+json.replace(/</g,'\\u003c')+'\n<\/script>\n',md:buildFactsMd(n),html:buildFactsHtml(n)};
+}
+
+
+/* ---------- Install checklist (shown with results and emailed) ---------- */
+const STEPS = [
+  ['Upload llms.txt','Put it at your site root so it loads at yoursite.com/llms.txt.'],
+  ['Publish /ai-facts','Create a page at /ai-facts with the copy from tab 3, and link it in your footer.'],
+  ['Add the schema','Paste the schema.json block into the <head> of your homepage and /ai-facts. Check it at validator.schema.org.'],
+  ['Unblock AI crawlers','In robots.txt allow OAI-SearchBot, GPTBot, Google-Extended, PerplexityBot and Bingbot. Check your firewall or security plugin too.'],
+  ['Get on Bing','Verify your site in Bing Webmaster Tools, submit your sitemap, turn on IndexNow, and claim Bing Places.'],
+  ['Match your top 5 listings','Same name, address and phone on Google, Bing, Apple Business Connect, Yelp and your trade directory.']
+];
+const checklistText = () => 'How to install your AI-ready files\n\n'+STEPS.map((s,i)=>(i+1)+'. '+s[0]+': '+s[1]).join('\n')+'\n';
+
+/* ---------- UI bits ---------- */
+function Chip({on,onClick,children}){
+  return html`<button type="button" aria-pressed=${on?'true':'false'} onClick=${onClick}
+    className="chip min-h-[44px] px-4 rounded-full border border-line bg-card text-[15px] font-medium transition-colors hover:border-forest">${children}</button>`;
+}
+const btnP="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-forest text-onforest font-semibold hover:opacity-90 transition whitespace-nowrap";
+const btnS="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl border border-ink/25 text-ink font-semibold hover:border-forest hover:text-forest transition whitespace-nowrap";
+const btnSm="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-lg border border-line bg-card text-sm font-semibold hover:border-forest transition whitespace-nowrap";
+function Check(){return html`<svg viewBox="0 0 20 20" className="w-5 h-5 shrink-0 mt-0.5 text-forest" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg>`}
+const L="block text-[15px] font-semibold mb-1.5";
+const TRADE_CHIPS=[['plumbing','Plumbing'],['hvac','HVAC'],['roofing','Roofing'],['dental','Dental'],['legal','Law firm']];
+const EMPTY={name:'',url:'',phone:'',trade:'plumbing',license:'',cities:['Grand Rapids'],other:'',diffs:GEN.plumbing.diffs,faqs:GEN.plumbing.faqs.map(f=>({q:f[0],a:f[1]})),faqsEdited:false};
+
+/* ---------- The tool ---------- */
+function Tool({toast,openIntake}){
+  const [d,setD]=useState(()=>store.get('glai_gen2',EMPTY));
+  const [step,setStep]=useState(1);
+  const [out,setOut]=useState(null);
+  const [tab,setTab]=useState('llms');
+  const [fmt,setFmt]=useState('html');
+  const [email,setEmail]=useState('');
+  const [hp,setHp]=useState('');
+  const [sent,setSent]=useState('');
+  const box=useRef(null);
+  useEffect(()=>store.set('glai_gen2',d),[d]);
+  const up=(k,v)=>setD(p=>({...p,[k]:v}));
+  const setTrade=k=>setD(p=>({...p,trade:k,diffs:p.diffs===GEN[p.trade].diffs?GEN[k].diffs:p.diffs,faqs:p.faqsEdited?p.faqs:GEN[k].faqs.map(f=>({q:f[0],a:f[1]}))}));
+  const setFaq=(i,k,v)=>setD(p=>({...p,faqsEdited:true,faqs:p.faqs.map((f,j)=>j===i?{...f,[k]:v}:f)}));
+  const toggleCity=c=>setD(p=>({...p,cities:p.cities.includes(c)?p.cities.filter(x=>x!==c):[...p.cities,c]}));
+  const go=n=>{setStep(n);box.current&&box.current.getBoundingClientRect().top<0&&box.current.scrollIntoView({behavior:'smooth',block:'start'})};
+  const next=e=>{e.preventDefault();
+    if(step===1){if(!d.name.trim()||!d.phone.trim()){toast('Add your business name and phone.');return}track('step',2);go(2);return}
+    if(step===2){if(!d.cities.length&&!d.other.trim()){toast('Pick at least one city.');return}track('step',3);go(3);return}
+    setOut(generate(d));setTab('llms');setSent('');go(4);
+    postJSON(CONFIG.endpoint,{type:'generator_run',inputs:{...d,faqs:undefined,faqsEdited:undefined},page:PAGE()});};
+  const capture=async e=>{e.preventDefault();if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter a valid email.');return}
+    const lead={type:'generator_lead',email,company:hp,inputs:{...d,faqsEdited:undefined},files:{llms:out.llms,schema:out.json,factsMd:out.md,factsHtml:out.html},page:PAGE()};
+    const ok=await postJSON(CONFIG.endpoint,lead);
+    const leads=store.get('glai_leads',[]);leads.push(lead);store.set('glai_leads',leads);
+    setSent(ok?'Sent. Check your inbox in a minute or two.':'Not sent yet: set CONFIG.endpoint to turn on email delivery.');};
+
+  const Bar=()=>html`<div className="grid grid-cols-3 items-start gap-2 mb-5" aria-label=${'Step '+Math.min(step,3)+' of 3'}>
+    ${['Business','Service area','Questions'].map((t,i)=>html`<div key=${i}><div className=${'h-1.5 rounded-full '+(step>i?'bg-forest':'bg-line')}></div>
+      <p className=${'mt-1.5 text-[13px] leading-tight '+(step===i+1?'text-ink font-semibold':'text-muted')}>${i+1}. ${t}</p></div>`)}</div>`;
+
+  if(step===4&&out){
+    const cur = tab==='llms'?{file:'llms.txt',text:out.llms,type:'text/plain'}
+      : tab==='schema'?{file:'schema.json',text:out.script,dl:out.json,type:'application/json'}
+      : tab==='facts'?(fmt==='md'?{file:'ai-facts.md',text:out.md,type:'text/markdown'}:{file:'ai-facts.html',text:out.html,type:'text/html'})
+      : {file:'install-checklist.txt',text:checklistText(),type:'text/plain'};
+    const tips={llms:'Upload to your site root so it loads at /llms.txt.',schema:'Paste into the <head> of your homepage and /ai-facts page.',facts:'Publish at yoursite.com/ai-facts and link it in your footer.',how:'Six steps. Most web developers can do this in an hour.'};
+    return html`<div ref=${box} className="rounded-2xl border border-line bg-card shadow-[0_24px_60px_-34px_rgba(15,81,50,.45)] overflow-hidden" aria-live="polite">
+      <div className="px-5 pt-5 flex items-center gap-3"><p className="font-display text-xl font-bold mr-auto">Your files for ${out.n.name}</p>
+        <button className="text-[15px] text-forest font-semibold underline underline-offset-2 min-h-[44px]" onClick=${()=>go(1)}>Edit answers</button></div>
+      <div className="flex border-b border-line overflow-x-auto px-2 mt-2" role="tablist">
+        ${[['llms','1. llms.txt'],['schema','2. schema.json'],['facts','3. /ai-facts'],['how','How to install']].map(([k,t])=>html`<button key=${k} role="tab" aria-selected=${tab===k} onClick=${()=>setTab(k)}
+          className=${'min-h-[46px] px-3.5 font-semibold text-[15px] whitespace-nowrap border-b-2 '+(tab===k?'border-forest text-forest':'border-transparent text-muted hover:text-ink')}>${t}</button>`)}
+      </div>
+      <div className="p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          <p className="text-[14px] text-muted mr-auto basis-full sm:basis-auto">${tips[tab]}</p>
+          ${tab==='facts'&&html`<div className="flex rounded-lg border border-line overflow-hidden">${[['html','HTML'],['md','Markdown']].map(([k,t])=>html`<button key=${k} onClick=${()=>setFmt(k)} className=${'min-h-[40px] px-3 text-sm font-semibold '+(fmt===k?'bg-forest text-onforest':'bg-card')}>${t}</button>`)}</div>`}
+          <button className=${btnSm} onClick=${async()=>{track('file_copy',cur.file);toast(await copy(cur.text)?'Copied '+cur.file:'Copy failed. Select the text and copy it.')}}>Copy</button>
+          <button className=${btnSm} onClick=${async()=>{track('file_download',cur.file);const ok=await download(cur.file,cur.dl||cur.text,cur.type);toast(ok?'Downloading '+cur.file+'. If nothing saves, use Copy.':'Download blocked here. Use Copy.')}}>Download</button>
+        </div>
+        ${tab==='how'
+          ?html`<ol className="space-y-3 rounded-xl bg-paper border border-line p-4">${STEPS.map((s,i)=>html`<li key=${i} className="flex gap-3 text-[15px]"><span className="w-7 h-7 shrink-0 rounded-full bg-tint text-forest font-bold grid place-items-center text-sm">${i+1}</span><span><strong>${s[0]}.</strong> ${s[1]}</span></li>`)}</ol>`
+          :html`<pre className="max-h-[300px] rounded-xl bg-paper border border-line p-4 text-[13px] leading-relaxed"><code>${cur.text}</code></pre>`}
+        <form onSubmit=${capture} className="mt-4">
+          <label className="block text-[15px] font-semibold mb-1.5" htmlFor="g-email">Email me these files + the install checklist</label>
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <input id="g-email" type="email" className="fld" placeholder="you@yourbusiness.com" value=${email} onChange=${e=>setEmail(e.target.value)} autoComplete="email"/>
+            <button type="submit" className=${btnP+' !min-h-[44px]'}>Email me</button></div>
+          <input type="text" name="company" tabIndex="-1" autoComplete="off" aria-hidden="true" value=${hp} onChange=${e=>setHp(e.target.value)} style=${{position:'absolute',left:'-9999px',width:'1px',height:'1px'}}/>
+          ${sent&&html`<p className="mt-2 text-[14px] text-forest font-medium">${sent}</p>`}
+        </form>
+        <div className="mt-5 rounded-xl bg-deep text-ondeep p-5">
+          <p className="font-display text-lg font-bold leading-snug">Generated! Need help installing these on your site, unblocking AI bots, and syncing Bing Places + Top 5 directories?</p>
+          <p className="mt-1.5 text-ondeep/85 text-[15px]">Book your ${money(CONFIG.auditPrice)} Live AI Video Audit or let us deploy the full ${money(CONFIG.foundationPrice)} foundation in 5 days.</p>
+          <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
+            <button className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-ondeep text-[#0F5132] font-semibold whitespace-nowrap" onClick=${()=>openIntake('audit')}>Book the ${money(CONFIG.auditPrice)} audit</button>
+            <button className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl border border-ondeep/40 font-semibold whitespace-nowrap" onClick=${()=>openIntake('foundation')}>Do it all for me</button></div>
+        </div>
+      </div></div>`;
+  }
+
+  return html`<form ref=${box} onSubmit=${next} className="rounded-2xl border border-line bg-card p-5 sm:p-6 shadow-[0_24px_60px_-34px_rgba(15,81,50,.45)]">
+    <p className="font-display text-xl font-bold mb-4">Generate your free AI-ready files</p>
+    <${Bar}/>
+    ${step===1&&html`<div className="space-y-4">
+      <div><span className=${L}>Your trade</span><div className="flex flex-wrap gap-2" role="group" aria-label="Trade">${TRADE_CHIPS.map(([k,t])=>html`<${Chip} key=${k} on=${d.trade===k} onClick=${()=>setTrade(k)}>${t}<//>`)}</div></div>
+      <div><label className=${L} htmlFor="g-name">Business name</label><input id="g-name" className="fld" value=${d.name} onChange=${e=>up('name',e.target.value)} placeholder="Cascade Plumbing & Heating" autoComplete="organization"/></div>
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div><label className=${L} htmlFor="g-url">Website</label><input id="g-url" className="fld" inputMode="url" value=${d.url} onChange=${e=>up('url',e.target.value)} placeholder="yourbusiness.com"/></div>
+        <div><label className=${L} htmlFor="g-phone">Phone</label><input id="g-phone" className="fld" inputMode="tel" value=${d.phone} onChange=${e=>up('phone',e.target.value)} placeholder="(616) 555-0100" autoComplete="tel"/></div></div>
+    </div>`}
+    ${step===2&&html`<div className="space-y-4">
+      <div><span className=${L}>Cities you serve</span><div className="flex flex-wrap gap-2">${CITIES.map(c=>html`<${Chip} key=${c} on=${d.cities.includes(c)} onClick=${()=>toggleCity(c)}>${c}<//>`)}</div>
+        <input id="g-other" className="fld mt-3" value=${d.other} onChange=${e=>up('other',e.target.value)} placeholder="Other cities, comma-separated" aria-label="Other cities"/></div>
+      <div><label className=${L} htmlFor="g-lic">${GEN[d.trade].lic[0].toUpperCase()+GEN[d.trade].lic.slice(1)} <span className="font-normal text-muted">(optional)</span></label><input id="g-lic" className="fld" value=${d.license} onChange=${e=>up('license',e.target.value)}/></div>
+      <div><label className=${L} htmlFor="g-diffs">What sets you apart <span className="font-normal text-muted">(one per line, pre-filled for your trade)</span></label>
+        <textarea id="g-diffs" className="fld min-h-[118px]" value=${d.diffs} onChange=${e=>up('diffs',e.target.value)}></textarea></div>
+    </div>`}
+    ${step===3&&html`<div className="space-y-3">
+      <p className="text-[15px] text-muted">The 3 questions customers ask most, with direct answers. Pre-filled for your trade: edit or just generate.</p>
+      ${d.faqs.map((f,i)=>html`<div key=${i} className="rounded-xl border border-line p-3.5 bg-paper">
+        <input id=${'g-q'+i} aria-label=${'Question '+(i+1)} className="fld font-semibold" value=${f.q} onChange=${e=>setFaq(i,'q',e.target.value)}/>
+        <textarea id=${'g-a'+i} aria-label=${'Answer '+(i+1)} className="fld mt-2 min-h-[76px]" value=${f.a} onChange=${e=>setFaq(i,'a',e.target.value)}></textarea></div>`)}
+      <p className="text-[13px] text-muted">{name}, {phone}, {cities} and {license} fill in automatically.</p>
+    </div>`}
+    <div className="mt-6 flex flex-col-reverse sm:flex-row gap-3 sm:items-center">
+      ${step>1&&html`<button type="button" className=${btnS} onClick=${()=>go(step-1)}>Back</button>`}
+      <button type="submit" className=${btnP+' sm:ml-auto'}>${step<3?'Next':'Generate my files'}</button>
+    </div>
+    <p className="mt-4 text-[13px] text-muted">Free. About 2 minutes. We save your answers to follow up with tips; no spam.</p>
+  </form>`;
+}
+
+function Nav({openIntake}){
+  return html`<header className="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
+    <div className="max-w-site mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+      <a href="#top" className="flex items-center gap-2.5 font-display font-bold text-[17px] mr-auto">
+        <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--forest)"/><path d="M6 21c3-5 6-7 9-5s5 1 7-3 3-4 4-4v14H6z" fill="var(--onforest)" opacity=".9"/><circle cx="22" cy="10" r="2.5" fill="var(--onforest)"/></svg>
+        <span className="hidden sm:inline">${CONFIG.brand}</span></a>
+      <a href="#pricing" className="text-[15px] font-semibold text-muted hover:text-forest px-2 min-h-[44px] inline-flex items-center">Pricing</a>
+      <button className=${btnP+' !min-h-[42px] !px-4 text-[15px]'} onClick=${()=>openIntake('audit')}>Book ${money(CONFIG.auditPrice)} audit</button>
+    </div></header>`;
+}
+
+function Hero({toast,openIntake}){
+  return html`<section id="top" className="max-w-site mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-14 md:pb-16 grid lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-x-14 gap-y-7 items-start">
+    <div className="lg:pt-6 lg:col-start-1 lg:row-start-1">
+      <p className="text-forest font-semibold mb-3">For ${CONFIG.region} plumbers, HVAC, roofers, dentists and law firms</p>
+      <h1 className="text-[32px] sm:text-[44px] lg:text-[50px] font-bold">Is ChatGPT sending your customers to a competitor?</h1>
+      <p className="mt-4 text-[17px] text-muted max-w-[52ch]">AI assistants now pick two or three local businesses to recommend. Give them the facts they need to pick you: generate the 3 files free, or have us install everything.</p>
+    </div>
+    <div className="lg:col-start-1 lg:row-start-2">
+      <div className="grid grid-cols-2 gap-4 max-w-[520px]">
+        <div className="border-t-2 border-forest pt-3"><p className="font-display text-[44px] font-bold leading-none text-forest">47%</p><p className="mt-2 text-[15px]">of US adults used an AI tool to find a local business in the past month</p></div>
+        <div className="border-t-2 border-forest pt-3"><p className="font-display text-[44px] font-bold leading-none text-forest">28%</p><p className="mt-2 text-[15px]">tried a new local business because an AI recommended it (past 6 months)</p></div>
+      </div>
+      <p className="mt-3 text-[13px] text-muted">Source: <a className="underline" href="https://www.yext.com/resources/consumer-search-behaviors-findings">Yext 2026 Consumer Search Behaviors Report</a>, survey of 1,120 US adults, March 2026. Self-reported.</p>
+    </div>
+    <div id="start" className="lg:col-start-2 lg:row-start-1 lg:row-span-2"><${Tool} toast=${toast} openIntake=${openIntake}/></div>
+  </section>`;
+}
+
+function Steps(){
+  const s=[['Generate','Answer a few questions. Get llms.txt, schema.json and an /ai-facts page written for your business.'],
+           ['Install','Add them to your site with the 6-step checklist, or hand it to your web person.'],
+           ['Get named','AI assistants can now read and verify your license, cities, hours and policies.']];
+  return html`<section className="bg-card border-y border-line"><div className="max-w-site mx-auto px-4 sm:px-6 py-10 md:py-12 grid md:grid-cols-3 gap-6">
+    ${s.map(([t,d],i)=>html`<div key=${i} className="flex gap-4"><span className="w-10 h-10 shrink-0 rounded-full bg-forest text-onforest font-display font-bold grid place-items-center">${i+1}</span>
+      <div><h2 className="text-xl font-bold">${t}</h2><p className="mt-1 text-[15px] text-muted">${d}</p></div></div>`)}
+  </div></section>`;
+}
+
+function Pricing({openIntake}){
+  const tiers=[
+    {name:'AI Visibility Audit',price:money(CONFIG.auditPrice),sub:'One-time · delivered in 3 business days',star:true,
+     items:['10 buyer questions for your trade and city','Tested in ChatGPT, Gemini and Google AI','5-minute video: who gets named and why','Prioritized fix list','100% credited toward done-for-you within 7 days'],cta:'Book the audit',m:'audit'},
+    {name:'Done For You',price:money(CONFIG.foundationPrice),sub:'Flat, one-time · live in 5 business days',
+     items:['All 3 files written and installed','AI crawlers unblocked and verified','Bing Places + IndexNow set up','Top 5 directories matched','Only '+money(net)+' after your audit credit'],cta:'Do it all for me',m:'foundation'}];
+  return html`<section id="pricing" className="max-w-site mx-auto px-4 sm:px-6 py-12 md:py-16">
+    <h2 className="text-[32px] md:text-[42px] font-bold">Rather not do it yourself?</h2>
+    <p className="mt-3 text-[17px] text-muted max-w-[60ch]">Flat prices. No contracts, no retainer.</p>
+    <div className="mt-8 grid md:grid-cols-2 gap-5 max-w-[920px]">
+      ${tiers.map((t,i)=>html`<article key=${i} className=${'relative flex flex-col rounded-2xl p-6 md:p-7 bg-card '+(t.star?'border-2 border-forest':'border border-line')}>
+        ${t.star&&html`<span className="absolute -top-3.5 left-6 rounded-full bg-forest text-onforest text-[13px] font-semibold px-3 py-1">Start here</span>`}
+        <div className="flex items-baseline justify-between gap-3 flex-wrap"><h3 className="text-xl font-bold">${t.name}</h3><span className="font-display text-[40px] font-bold leading-none">${t.price}</span></div>
+        <p className="mt-1 text-[15px] text-muted">${t.sub}</p>
+        <ul className="mt-5 space-y-2.5 text-[15px] flex-1">${t.items.map((x,j)=>html`<li key=${j} className="flex gap-2.5"><${Check}/><span>${x}</span></li>`)}</ul>
+        <button className=${(t.star?btnP:btnS)+' mt-6 w-full'} onClick=${()=>openIntake(t.m)}>${t.cta}</button>
+      </article>`)}
+    </div>
+    <p className="mt-5 text-[15px] text-muted">Optional later: ${money(CONFIG.addonPrice)}/mo prompt tracking and citation growth. Month to month, never required.</p>
+  </section>`;
+}
+
+function Faq(){
+  const items=useMemo(()=>{try{return JSON.parse(document.getElementById('faq-ld').textContent).mainEntity}catch(e){return[]}},[]);
+  return html`<section id="faq" className="bg-card border-t border-line">
+    <div className="max-w-[860px] mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <h2 className="text-[32px] md:text-[42px] font-bold">Questions</h2>
+      <div className="mt-6 divide-y divide-line border-y border-line">${items.map((q,i)=>html`<details key=${i} className="group">
+        <summary className="flex items-center justify-between gap-4 cursor-pointer list-none min-h-[56px] py-2 font-display text-lg font-bold">${q.name}
+          <span className="text-forest text-2xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p className="pb-5 text-muted">${q.acceptedAnswer.text}</p></details>`)}</div>
+    </div></section>`;
+}
+
+function Footer(){
+  return html`<footer className="bg-[#18181B] text-[#EDEBE6]/75">
+    <div className="max-w-site mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row gap-4 md:items-center text-[15px]">
+      <p className="mr-auto"><span className="font-semibold text-[#EDEBE6]">${CONFIG.brand}</span> · ${CONFIG.region}</p>
+      <p>${CONFIG.contactPhone} · ${CONFIG.contactEmail}</p>
+      <a href="#start" className="text-[#EDEBE6] font-semibold underline underline-offset-2">Generate your free files</a>
+    </div>
+    <p className="max-w-site mx-auto px-4 sm:px-6 pb-8 text-[13px] text-[#EDEBE6]/55">ChatGPT, Gemini, Perplexity and Google are trademarks of their owners. Not affiliated. Results depend on each AI provider.</p>
+  </footer>`;
+}
+
+function IntakeModal({mode,close,toast}){
+  const saved=store.get('glai_gen2',{});
+  const [f,setF]=useState(()=>store.get('glai_intake',{name:saved.name||'',url:saved.url||'',trade:'Plumber / HVAC',cities:saved.cities||[],comp1:'',comp2:'',email:''}));
+  const [done,setDone]=useState('');
+  const [hp,setHp]=useState('');
+  const first=useRef(null);
+  useEffect(()=>{first.current&&first.current.focus();const k=e=>e.key==='Escape'&&close();addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  useEffect(()=>store.set('glai_intake',f),[f]);
+  const up=(k,v)=>setF(p=>({...p,[k]:v}));
+  const isF=mode==='foundation';
+  const summary=[(isF?'DONE FOR YOU ('+money(CONFIG.foundationPrice)+')':'AI VISIBILITY AUDIT ('+money(CONFIG.auditPrice)+')')+' REQUEST',
+    'Business: '+(f.name||'—'),'Website: '+(f.url||'—'),'Trade: '+f.trade,'Cities: '+(f.cities.join(', ')||'—'),
+    'Competitors: '+([f.comp1,f.comp2].filter(Boolean).join('; ')||'—'),'Email: '+(f.email||'—')].join('\n');
+  const checkout=isF?CONFIG.foundationCheckoutUrl:CONFIG.auditCheckoutUrl;
+  const submit=async e=>{e.preventDefault();
+    if(!f.name||!f.url||!/^\S+@\S+\.\S+$/.test(f.email)){toast('Business name, website and a valid email are required.');return}
+    const ok=await postJSON(CONFIG.endpoint,{type:isF?'foundation_intake':'audit_intake',...f,company:hp,summary,page:PAGE()});
+    setDone(ok?'Received. A confirmation email is on its way.':'Not sent (no endpoint configured yet). Copy the summary and email it to '+CONFIG.contactEmail+'.');};
+  return html`<div className="fixed inset-0 z-50 bg-black/50 grid place-items-center p-3 sm:p-6" onClick=${e=>e.target===e.currentTarget&&close()}>
+    <div role="dialog" aria-modal="true" aria-labelledby="in-title" className="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl bg-card border border-line shadow-2xl">
+      <div className="sticky top-0 bg-card border-b border-line px-5 sm:px-6 py-4 flex items-center gap-3">
+        <h2 id="in-title" className="text-xl sm:text-2xl font-bold mr-auto">${isF?'Done for you · '+money(CONFIG.foundationPrice):'AI visibility audit · '+money(CONFIG.auditPrice)}</h2>
+        <button className="min-w-[44px] min-h-[44px] rounded-lg border border-line text-xl" aria-label="Close" onClick=${close}>×</button></div>
+      <form onSubmit=${submit} className="p-5 sm:p-6 space-y-4">
+        <p className="text-[15px] text-muted">${isF?'Had an audit in the last 7 days? You pay '+money(net)+'.':'Your video and fix list arrive within 3 business days.'}</p>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div><label className=${L} htmlFor="in-name">Business name</label><input ref=${first} id="in-name" className="fld" value=${f.name} onChange=${e=>up('name',e.target.value)} required/></div>
+          <div><label className=${L} htmlFor="in-url">Website</label><input id="in-url" className="fld" inputMode="url" value=${f.url} onChange=${e=>up('url',e.target.value)} required placeholder="yourbusiness.com"/></div>
+          <div><label className=${L} htmlFor="in-trade">Trade</label><select id="in-trade" className="fld" value=${f.trade} onChange=${e=>up('trade',e.target.value)}>${['Plumber / HVAC','Dentist / Implants','Roofer','Estate Attorney','Other law practice','Other home service'].map(t=>html`<option key=${t}>${t}</option>`)}</select></div>
+          <div><label className=${L} htmlFor="in-email">Your email</label><input id="in-email" type="email" className="fld" value=${f.email} onChange=${e=>up('email',e.target.value)} required autoComplete="email"/></div>
+        </div>
+        <div><span className=${L}>Target cities</span>
+          <div className="flex flex-wrap gap-2">${CITIES.map(c=>html`<${Chip} key=${c} on=${f.cities.includes(c)} onClick=${()=>up('cities',f.cities.includes(c)?f.cities.filter(x=>x!==c):[...f.cities,c])}>${c}<//>`)}</div></div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div><label className=${L} htmlFor="in-c1">Competitor #1</label><input id="in-c1" className="fld" value=${f.comp1} onChange=${e=>up('comp1',e.target.value)} placeholder="Name or website"/></div>
+          <div><label className=${L} htmlFor="in-c2">Competitor #2</label><input id="in-c2" className="fld" value=${f.comp2} onChange=${e=>up('comp2',e.target.value)} placeholder="Name or website"/></div>
+        </div>
+        <input type="text" name="company" tabIndex="-1" autoComplete="off" aria-hidden="true" value=${hp} onChange=${e=>setHp(e.target.value)} style=${{position:'absolute',left:'-9999px',width:'1px',height:'1px'}}/>
+        <details className="rounded-xl border border-line bg-paper"><summary className="cursor-pointer min-h-[44px] px-4 flex items-center text-[15px] font-semibold">Preview or copy your request</summary>
+          <div className="px-4 pb-4"><pre className="text-[13px] leading-relaxed">${summary}</pre>
+          <button type="button" className=${btnSm+' mt-2'} onClick=${async()=>toast(await copy(summary)?'Copied':'Copy failed')}>Copy</button></div></details>
+        <div className="flex flex-col sm:flex-row gap-3 pt-1">
+          <button type="submit" className=${btnP}>Send request</button>
+          ${checkout&&html`<a className=${btnS} href=${checkout} target="_blank" rel="noopener">Pay now</a>`}
+        </div>
+        ${done&&html`<p className="text-[15px] font-medium text-forest">${done}</p>`}
+      </form>
+    </div></div>`;
+}
+
+function App(){
+  const [modal,setModal]=useState(null);
+  const [msg,setMsg]=useState('');
+  const tRef=useRef(0);
+  const toast=m=>{setMsg(m);clearTimeout(tRef.current);tRef.current=setTimeout(()=>setMsg(''),2800)};
+  const openIntake=m=>{track('intake_open',m);setModal(m)};
+  return html`<div className="site">
+    <${Nav} openIntake=${openIntake}/>
+    <main>
+      <${Hero} toast=${toast} openIntake=${openIntake}/>
+      <${Steps}/>
+      <${Pricing} openIntake=${openIntake}/>
+      <${Faq}/>
+    </main>
+    <${Footer}/>
+    ${modal&&html`<${IntakeModal} mode=${modal} close=${()=>setModal(null)} toast=${toast}/>`}
+    <div role="status" aria-live="polite" className=${'fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-[92vw] rounded-xl bg-ink text-paper px-5 py-3 text-[15px] font-medium shadow-xl transition '+(msg?'opacity-100':'opacity-0 pointer-events-none')}>${msg}</div>
+  </div>`;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>
