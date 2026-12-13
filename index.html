@@ -36,6 +36,7 @@ tailwind.config={theme:{extend:{
   --muted:light-dark(#52525B,#A8A8A2);--line:light-dark(#E3E1DA,#2D2E2B);--forest:light-dark(#0F5132,#6CC59A);
   --onforest:light-dark(#FFFFFF,#0A1A12);--tint:light-dark(#E8F0EA,#1A2820);--deep:light-dark(#0F5132,#0D2218);
   --ondeep:light-dark(#F4F2EC,#EDEBE6);--warn:light-dark(#9A3412,#F0A07A)}
+:root[data-palette=blue]{--forest:light-dark(#0032A0,#7FA6FF);--onforest:light-dark(#FFFFFF,#06122E);--tint:light-dark(#E6ECF8,#17223D);--deep:light-dark(#0032A0,#0B1838);--bg:light-dark(#FAF9F6,#0F121A);--card:light-dark(#FFFFFF,#161B26);--line:light-dark(#E3E1DA,#262D3D)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -47,7 +48,7 @@ input,select,textarea{font-size:16px}
 :focus-visible{outline:3px solid var(--forest);outline-offset:2px}
 .chip[aria-pressed=true]{background:var(--forest);color:var(--onforest);border-color:var(--forest)}
 .ondeep .chip{border-color:rgba(255,255,255,.35);color:var(--ondeep)}
-.ondeep .chip[aria-pressed=true]{background:var(--ondeep);color:#0F5132;border-color:var(--ondeep)}
+
 .fld{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);min-height:44px}
 .fld:focus{border-color:var(--forest);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 25%,transparent)}
 .printonly{display:none}
@@ -283,7 +284,7 @@ function Tool({toast,openIntake}){
       : tab==='facts'?(fmt==='md'?{file:'ai-facts.md',text:out.md,type:'text/markdown'}:{file:'ai-facts.html',text:out.html,type:'text/html'})
       : {file:'install-checklist.txt',text:checklistText(),type:'text/plain'};
     const tips={llms:'Upload to your site root so it loads at /llms.txt.',schema:'Paste into the <head> of your homepage and /ai-facts page.',facts:'Publish at yoursite.com/ai-facts and link it in your footer.',how:'Six steps. Most web developers can do this in an hour.'};
-    return html`<div ref=${box} className="rounded-2xl border border-line bg-card shadow-[0_24px_60px_-34px_rgba(15,81,50,.45)] overflow-hidden" aria-live="polite">
+    return html`<div ref=${box} className="rounded-2xl border border-line bg-card shadow-[0_24px_60px_-34px_color-mix(in_srgb,var(--forest)_45%,transparent)] overflow-hidden" aria-live="polite">
       <div className="px-5 pt-5 flex items-center gap-3"><p className="font-display text-xl font-bold mr-auto">Your files for ${out.n.name}</p>
         <button className="text-[15px] text-forest font-semibold underline underline-offset-2 min-h-[44px]" onClick=${()=>go(1)}>Edit answers</button></div>
       <div className="flex border-b border-line overflow-x-auto px-2 mt-2" role="tablist">
@@ -312,13 +313,13 @@ function Tool({toast,openIntake}){
           <p className="font-display text-lg font-bold leading-snug">Generated! Need help installing these on your site, unblocking AI bots, and syncing Bing Places + Top 5 directories?</p>
           <p className="mt-1.5 text-ondeep/85 text-[15px]">Book your ${money(CONFIG.auditPrice)} Live AI Video Audit or let us deploy the full ${money(CONFIG.foundationPrice)} foundation in 5 days.</p>
           <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
-            <button className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-ondeep text-[#0F5132] font-semibold whitespace-nowrap" onClick=${()=>openIntake('audit')}>Book the ${money(CONFIG.auditPrice)} audit</button>
+            <button className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-ondeep text-deep font-semibold whitespace-nowrap" onClick=${()=>openIntake('audit')}>Book the ${money(CONFIG.auditPrice)} audit</button>
             <button className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl border border-ondeep/40 font-semibold whitespace-nowrap" onClick=${()=>openIntake('foundation')}>Do it all for me</button></div>
         </div>
       </div></div>`;
   }
 
-  return html`<form ref=${box} onSubmit=${next} className="rounded-2xl border border-line bg-card p-5 sm:p-6 shadow-[0_24px_60px_-34px_rgba(15,81,50,.45)]">
+  return html`<form ref=${box} onSubmit=${next} className="rounded-2xl border border-line bg-card p-5 sm:p-6 shadow-[0_24px_60px_-34px_color-mix(in_srgb,var(--forest)_45%,transparent)]">
     <p className="font-display text-xl font-bold mb-4">Generate your free AI-ready files</p>
     <${Bar}/>
     ${step===1&&html`<div className="space-y-4">
@@ -362,13 +363,22 @@ function ThemeSwitch(){
         :html`<svg viewBox="0 0 20 20" className="w-3.5 h-3.5" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="var(--onforest)"/></svg>`}</span></button>`;
 }
 
+function PaletteSwitch(){
+  const [c,setC]=useState(()=>store.get('glai_palette','green'));
+  useEffect(()=>{document.documentElement.dataset.palette=c;store.set('glai_palette',c)},[c]);
+  return html`<div role="radiogroup" aria-label="Color" className="flex gap-1.5 shrink-0">
+    ${[['green','#0F5132','Green'],['blue','#0032A0','Blue']].map(([k,hex,t])=>html`<button key=${k} type="button" role="radio" aria-checked=${c===k} aria-label=${t} title=${t} onClick=${()=>setC(k)}
+      className=${'w-[30px] h-[30px] rounded-full border-2 transition '+(c===k?'border-ink':'border-transparent')}><span className="block w-full h-full rounded-full border-2 border-card" style=${{background:hex}}></span></button>`)}</div>`;
+}
+
 function Nav({openIntake}){
   return html`<header className="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
     <div className="max-w-site mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
       <a href="#top" className="flex items-center gap-2.5 font-display font-bold text-[17px] mr-auto">
         <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--forest)"/><path d="M6 21c3-5 6-7 9-5s5 1 7-3 3-4 4-4v14H6z" fill="var(--onforest)" opacity=".9"/><circle cx="22" cy="10" r="2.5" fill="var(--onforest)"/></svg>
         <span className="hidden sm:inline">${CONFIG.brand}</span></a>
-      <a href="#pricing" className="text-[15px] font-semibold text-muted hover:text-forest px-2 min-h-[44px] inline-flex items-center">Pricing</a>
+      <a href="#pricing" className="hidden sm:inline-flex text-[15px] font-semibold text-muted hover:text-forest px-2 min-h-[44px] items-center">Pricing</a>
+      <${PaletteSwitch}/>
       <${ThemeSwitch}/>
       <button className=${btnP+' !min-h-[42px] !px-4 text-[15px]'} onClick=${()=>openIntake('audit')}>Book ${money(CONFIG.auditPrice)} audit</button>
     </div></header>`;
