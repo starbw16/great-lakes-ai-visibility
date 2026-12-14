@@ -365,7 +365,7 @@ function Nav({openIntake}){
   return html`<header className="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
     <div className="max-w-site mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
       <a href="#top" className="flex items-center gap-2.5 font-display font-bold text-[17px] mr-auto">
-        <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--forest)"/><path d="M6 21c3-5 6-7 9-5s5 1 7-3 3-4 4-4v14H6z" fill="var(--onforest)" opacity=".9"/><circle cx="22" cy="10" r="2.5" fill="var(--sun)"/></svg>
+        <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--forest)"/><circle cx="22" cy="10" r="2.5" fill="var(--sun)"/><path d="M6 21c3-5 6-7 9-5s5 1 7-3 3-4 4-4v14H6z" fill="var(--onforest)"/></svg>
         <span className="hidden sm:inline">${CONFIG.brand}</span></a>
       <a href="#pricing" className="hidden sm:inline-flex text-[15px] font-semibold text-muted hover:text-forest px-2 min-h-[44px] items-center">Pricing</a>
       <${ThemeSwitch}/>
