@@ -11,6 +11,7 @@
    - `AUDIT_URL`: your $149 checkout link, used in the files email
    - `FOUNDATION_URL`: your $1,050 checkout link
    - `DAILY_EMAIL_CAP`: default 100
+   - `FROM_ALIAS`: send from an alias (see below)
 5. **Deploy → New deployment → Web app**. Execute as: **Me**. Who has access: **Anyone**. Copy the `/exec` URL.
 6. In `index.html`, set `endpoint: 'https://script.google.com/macros/s/…/exec'` in the `CONFIG` block.
 7. Test: generate files on the site, enter your own email, and check that a Leads row and an email both arrive.
@@ -33,3 +34,13 @@ ai-facts.html, ai-facts.md) plus the deployment checklist, sent from your Gmail.
 ## Limits
 - Consumer Gmail can send about 100 emails/day from Apps Script (Workspace: 1,500).
 - Each address gets at most one files email per 10 minutes. A hidden `company` field drops bot submissions.
+
+## Sending from an alias
+
+1. In Gmail: Settings → See all settings → **Accounts and Import** → **Send mail as** → *Add another email address*, and verify it.
+2. In Apps Script: Project Settings → Script properties → add `FROM_ALIAS` = that address.
+3. Run `testAlias` once from the editor (approve the new Gmail permission). Check the From line of the test email.
+4. Deploy → Manage deployments → Edit → Version: **New version** → Deploy. The /exec URL stays the same.
+
+All emails (files, confirmations, your alerts) then come from the alias, and lead replies go to it.
+If the alias isn't verified in Gmail, emails still send from your main address, with a warning in the Executions log.

@@ -10,6 +10,7 @@
  *   AUDIT_URL       link for "Book the $149 audit" in emails (checkout or site URL)
  *   FOUNDATION_URL  link for "Deploy the $1,050 foundation" in emails
  *   DAILY_EMAIL_CAP max file emails per day (default 100)
+ *   FROM_ALIAS      send as this address; must be a verified Gmail "Send mail as" alias on this account
  */
 
 const DEFAULT_BRAND = 'Great Lakes AI Visibility';
@@ -30,8 +31,9 @@ function setup() {
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('OWNER_EMAIL')) props.setProperty('OWNER_EMAIL', Session.getEffectiveUser().getEmail());
   if (!props.getProperty('BRAND')) props.setProperty('BRAND', DEFAULT_BRAND);
-  // Ask for mail permission now so the first real lead doesn't fail.
+  // Ask for mail permissions now so the first real lead doesn't fail.
   MailApp.getRemainingDailyQuota();
+  GmailApp.getAliases();
 }
 
 function ensureSheet_(ss, name, headers) {
@@ -113,8 +115,8 @@ function handleIntake_(p) {
   notifyOwner_(kind + ' intake: ' + clean_(p.name), clean_(p.summary, 3000));
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && canEmail_(email)) {
     const brand = prop_('BRAND', DEFAULT_BRAND);
-    MailApp.sendEmail({
-      to: email, name: brand, replyTo: prop_('OWNER_EMAIL', ''),
+    sendMail_({
+      to: email, name: brand, replyTo: prop_('FROM_ALIAS', '') || prop_('OWNER_EMAIL', ''),
       subject: 'We got your ' + kind.toLowerCase() + ' request — ' + brand,
       htmlBody: '<p>Thanks. We received your ' + kind.toLowerCase() + ' request for <b>' + esc_(p.name) + '</b>.</p>' +
         '<p>Here is what you sent:</p><pre style="font:13px/1.5 monospace;background:#f4f4f2;padding:12px;border-radius:8px">' +
@@ -175,7 +177,7 @@ function sendFiles_(to, d, files) {
     '<p style="margin:8px 0 0;font-size:13px">100% of the $149 audit is credited toward the foundation if you book within 7 days.</p></div>' +
     '<p style="margin-top:20px">Questions? Just reply.</p><p>— ' + esc_(brand) + '</p></div>';
 
-  MailApp.sendEmail({ to: to, name: brand, replyTo: prop_('OWNER_EMAIL', ''), subject: 'Your AI-ready files for ' + name,
+  sendMail_({ to: to, name: brand, replyTo: prop_('FROM_ALIAS', '') || prop_('OWNER_EMAIL', ''), subject: 'Your AI-ready files for ' + name,
     htmlBody: html, attachments: att });
 }
 
@@ -203,8 +205,31 @@ function canEmail_(email) {
 function notifyOwner_(subject, body) {
   const to = prop_('OWNER_EMAIL', '');
   if (!to) return;
-  try { MailApp.sendEmail(to, '[' + prop_('BRAND', DEFAULT_BRAND) + '] ' + subject, body + '\n\nSheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()); }
+  try { sendMail_({ to: to, subject: '[' + prop_('BRAND', DEFAULT_BRAND) + '] ' + subject, body: body + '\n\nSheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl() }); }
   catch (err) { console.error(err); }
+}
+
+// Sends through Gmail so FROM_ALIAS works. Falls back to the account address if the alias isn't set up.
+function sendMail_(o) {
+  const opts = { name: o.name || prop_('BRAND', DEFAULT_BRAND) };
+  if (o.htmlBody) opts.htmlBody = o.htmlBody;
+  if (o.attachments) opts.attachments = o.attachments;
+  if (o.replyTo) opts.replyTo = o.replyTo;
+  const alias = prop_('FROM_ALIAS', '').toLowerCase();
+  if (alias) {
+    if (GmailApp.getAliases().map(a => a.toLowerCase()).indexOf(alias) !== -1) {
+      opts.from = alias;
+      if (!o.replyTo) opts.replyTo = alias;
+    } else console.warn('FROM_ALIAS ' + alias + ' is not a Gmail "Send mail as" alias on this account; sending from the account address.');
+  }
+  const plain = o.body || String(o.htmlBody || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  GmailApp.sendEmail(o.to, o.subject, plain, opts);
+}
+
+// Run once from the editor after setting FROM_ALIAS: sends a test email to OWNER_EMAIL and logs the aliases Gmail knows.
+function testAlias() {
+  console.log('Aliases on this account: ' + JSON.stringify(GmailApp.getAliases()));
+  sendMail_({ to: prop_('OWNER_EMAIL', Session.getEffectiveUser().getEmail()), subject: 'Alias test', body: 'If the From line shows your alias, it works.' });
 }
 
 function prop_(k, d) { return PropertiesService.getScriptProperties().getProperty(k) || d; }
