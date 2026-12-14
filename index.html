@@ -36,7 +36,7 @@ tailwind.config={theme:{extend:{
   --bg:light-dark(#FAF9F6,#121311);--card:light-dark(#FFFFFF,#1B1C1A);--ink:light-dark(#18181B,#EDEBE6);
   --muted:light-dark(#52525B,#A8A8A2);--line:light-dark(#E3E1DA,#2D2E2B);--forest:light-dark(#0F5132,#6CC59A);
   --onforest:light-dark(#FFFFFF,#0A1A12);--tint:light-dark(#E8F0EA,#1A2820);--deep:light-dark(#0F5132,#0D2218);
-  --ondeep:light-dark(#F4F2EC,#EDEBE6);--warn:light-dark(#9A3412,#F0A07A)}
+  --ondeep:light-dark(#F4F2EC,#EDEBE6);--warn:light-dark(#9A3412,#F0A07A);--sun:light-dark(#FFB627,#F59E0B)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -365,7 +365,7 @@ function Nav({openIntake}){
   return html`<header className="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
     <div className="max-w-site mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
       <a href="#top" className="flex items-center gap-2.5 font-display font-bold text-[17px] mr-auto">
-        <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--forest)"/><path d="M6 21c3-5 6-7 9-5s5 1 7-3 3-4 4-4v14H6z" fill="var(--onforest)" opacity=".9"/><circle cx="22" cy="10" r="2.5" fill="var(--onforest)"/></svg>
+        <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--forest)"/><path d="M6 21c3-5 6-7 9-5s5 1 7-3 3-4 4-4v14H6z" fill="var(--onforest)" opacity=".9"/><circle cx="22" cy="10" r="2.5" fill="var(--sun)"/></svg>
         <span className="hidden sm:inline">${CONFIG.brand}</span></a>
       <a href="#pricing" className="hidden sm:inline-flex text-[15px] font-semibold text-muted hover:text-forest px-2 min-h-[44px] items-center">Pricing</a>
       <${ThemeSwitch}/>
