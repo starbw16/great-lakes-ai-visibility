@@ -44,3 +44,24 @@ ai-facts.html, ai-facts.md) plus the deployment checklist, sent from your Gmail.
 
 All emails (files, confirmations, your alerts) then come from the alias, and lead replies go to it.
 If the alias isn't verified in Gmail, emails still send from your main address, with a warning in the Executions log.
+
+## Automatic deploys from GitHub (clasp)
+
+Once this is set up, every push to `main` that changes `appscript/` uploads `Code.gs` and `appsscript.json`
+to the Apps Script project and updates the live deployment. The /exec URL stays the same.
+You can also run it by hand: GitHub → Actions → **Deploy Apps Script** → Run workflow.
+Don't edit the code in the Apps Script editor anymore: the next deploy overwrites it.
+
+One-time setup:
+1. Turn on the Apps Script API: https://script.google.com/home/usersettings → **Google Apps Script API: On**.
+2. On your computer (needs Node.js 22+): `npm install -g @google/clasp` then `clasp login`, and sign in with the
+   Google account that owns the script. This writes `~/.clasprc.json` (on Windows: `C:\Users\<you>\.clasprc.json`).
+3. In GitHub → repo **Settings → Secrets and variables → Actions**:
+   - **Secrets** tab → New repository secret `CLASPRC_JSON`, paste the whole contents of `.clasprc.json`.
+   - **Variables** tab → New repository variable `SCRIPT_ID`, from Apps Script → Project Settings → **Script ID**.
+   - Optional variable `DEPLOYMENT_ID`, only if the /exec URL changes (it's the part between `/s/` and `/exec`).
+4. Run the workflow once by hand and check the run is green.
+
+Script properties (`FROM_ALIAS`, `OWNER_EMAIL`, …) live in the Apps Script project, not in GitHub, and deploys don't touch them.
+If you add a feature that needs a new permission, run any function once in the editor to approve it.
+`.clasprc.json` grants access to your Google account's scripts: keep it only in the GitHub secret and never commit it.
