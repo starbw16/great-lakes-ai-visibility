@@ -80,8 +80,7 @@ input,select,textarea{font-size:16px}
 const CONFIG = {
   brand: 'Great Lakes AI Visibility',
   region: 'West Michigan',
-  contactEmail: 'hello@example.com',
-  contactPhone: '(616) 555-0142',
+  contactEmail: 'everydaybizsystems@gmail.com',
   auditPrice: 149, foundationPrice: 1050, addonPrice: 299,
   auditCheckoutUrl: '',       // e.g. Stripe Payment Link for the $149 audit
   foundationCheckoutUrl: '',  // e.g. Stripe Payment Link for the $1,050 foundation
@@ -440,7 +439,7 @@ function Footer(){
   return html`<footer className="bg-[#18181B] text-[#EDEBE6]/75">
     <div className="max-w-site mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row gap-4 md:items-center text-[15px]">
       <p className="mr-auto"><span className="font-semibold text-[#EDEBE6]">${CONFIG.brand}</span> · ${CONFIG.region}<br/><span className="text-[14px]">A service of <a href="https://www.linkedin.com/company/everyday-business-systems/" target="_blank" rel="noopener" className="text-[#EDEBE6] underline underline-offset-2">Everyday Business Systems</a></span></p>
-      <p>${CONFIG.contactPhone} · ${CONFIG.contactEmail}</p>
+      <a href=${'mailto:'+CONFIG.contactEmail} className="hover:text-[#EDEBE6] underline-offset-2 hover:underline">${CONFIG.contactEmail}</a>
       <a href="#start" className="text-[#EDEBE6] font-semibold underline underline-offset-2">Generate your free files</a>
     </div>
     <p className="max-w-site mx-auto px-4 sm:px-6 pb-8 text-[13px] text-[#EDEBE6]/55">ChatGPT, Gemini, Perplexity and Google are trademarks of their owners. Not affiliated. Results depend on each AI provider.</p>
