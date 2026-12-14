@@ -173,7 +173,7 @@ function sendFiles_(to, d, files) {
     steps.map(s => '<li style="margin-bottom:8px"><b>' + s[0] + '.</b> ' + s[1] + '</li>').join('') + '</ol>' +
     '<div style="background:#E8F0EA;border-radius:12px;padding:16px;margin-top:20px">' +
     '<p style="margin:0 0 8px"><b>Want it done for you?</b> We install these, unblock AI bots, and sync Bing Places + your top 5 directories.</p>' +
-    btn(audit, 'Book the $149 video audit', true) + btn(foundation, 'Deploy the $1,050 foundation', false) +
+    btn(audit, 'Book the $149 audit', true) + btn(foundation, 'Deploy the $1,050 foundation', false) +
     '<p style="margin:8px 0 0;font-size:13px">100% of the $149 audit is credited toward the foundation if you book within 7 days.</p></div>' +
     '<p style="margin-top:20px">Questions? Just reply.</p><p>— ' + esc_(brand) + '</p></div>';
 
