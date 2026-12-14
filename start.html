@@ -7,7 +7,7 @@
 <!-- Short page for links in social posts. Kept out of search so it doesn't compete with the main page. -->
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://starbw16.github.io/great-lakes-ai-visibility/">
-<meta name="description" content="We ask ChatGPT, Gemini and Google AI 10 questions your customers ask, then send you a 5-minute video showing who gets named and how to fix it. $149, West Michigan.">
+<meta name="description" content="We ask ChatGPT, Gemini and Google AI 10 questions your customers ask, then show you who gets named and how to fix it. $149, West Michigan.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Great Lakes AI Visibility">
 <meta property="og:title" content="Is ChatGPT sending your customers to a competitor?">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is ChatGPT sending your customers to a competitor?">
-<meta name="twitter:description" content="A $149 AI visibility audit for West Michigan businesses: 10 questions, 3 AI assistants, one 5-minute video.">
+<meta name="twitter:description" content="A $149 AI visibility audit for West Michigan businesses: 10 questions, 3 AI assistants, a clear fix list.">
 <meta name="twitter:image" content="https://starbw16.github.io/great-lakes-ai-visibility/og-start.png">
 <meta name="theme-color" content="#0D2218">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,6 +75,11 @@ fieldset{border:0;padding:0;margin:16px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--forest);color:var(--onforest);border-color:var(--forest)}
+.pick{margin:0;font-weight:500}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.pick input:checked+span{background:var(--forest);color:var(--onforest);border-color:var(--forest)}
+.pick input:focus-visible+span{outline:3px solid var(--forest);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:22px;border:0;border-radius:12px;background:var(--forest);color:var(--onforest);font:600 17px Inter,sans-serif;cursor:pointer}
 .btn:hover{opacity:.9}.btn:disabled{opacity:.6;cursor:wait}
 .fine{font-size:13px;color:var(--muted);margin:12px 0 0}
@@ -112,7 +117,7 @@ footer .tm{font-size:13px;color:rgba(237,235,230,.55);padding-bottom:28px}
     <p class="lede">AI assistants now name two or three local businesses and skip the rest. We'll show you whether you're one of them, and what to fix if you're not.</p>
     <ul class="points">
       <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg><span>We ask ChatGPT, Gemini and Google AI 10 questions your customers really ask, for your trade and city.</span></li>
-      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg><span>You get a 5-minute video showing who gets named and why.</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg><span>You see who gets named and why, delivered the way you prefer.</span></li>
       <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg><span>Plus a short fix list in plain English, delivered within 3 business days.</span></li>
     </ul>
     <div class="price"><b>$149</b><span>One-time. 100% credited toward Done For You within 7 days. No retainer.</span></div>
@@ -129,6 +134,11 @@ footer .tm{font-size:13px;color:rgba(237,235,230,.55);padding-bottom:28px}
           <option>Plumber / HVAC</option><option>Dentist / Implants</option><option>Roofer</option><option>Estate Attorney</option><option>Other law practice</option><option>Other home service</option></select></div>
         <div><label for="f-email">Your email</label><input id="f-email" class="fld" type="email" name="email" required autocomplete="email"></div>
       </div>
+      <fieldset><legend class="lbl">How would you like your results?</legend>
+        <div class="chips">
+          <label class="pick"><input type="radio" name="format" value="Written snapshots"><span>Written snapshots</span></label>
+          <label class="pick"><input type="radio" name="format" value="Video walkthrough"><span>Video walkthrough</span></label>
+        </div></fieldset>
       <fieldset><legend class="lbl">Cities you serve <span class="opt">(optional)</span></legend>
         <div class="chips" id="cities"></div></fieldset>
       <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -185,12 +195,13 @@ footer .tm{font-size:13px;color:rgba(237,235,230,.55);padding-bottom:28px}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var el=form.elements;
-    var f={name:el['name'].value.trim(),url:el['url'].value.trim(),trade:el['trade'].value,email:el['email'].value.trim()};
+    var f={name:el['name'].value.trim(),url:el['url'].value.trim(),trade:el['trade'].value,email:el['email'].value.trim(),format:(form.querySelector('input[name=format]:checked')||{}).value||''};
     if(!f.name||!f.url||!/^\S+@\S+\.\S+$/.test(f.email)){msg.className='msg err';msg.textContent='Please add your business name, website and a valid email.';return}
+    if(!f.format){msg.className='msg err';msg.textContent='Please pick how you\'d like your results.';return}
     btn.disabled=true;btn.textContent='Sending…';
     var summary=['AI VISIBILITY AUDIT ($149) REQUEST','Business: '+f.name,'Website: '+f.url,'Trade: '+f.trade,
-      'Cities: '+(picked.join(', ')||'—'),'Email: '+f.email,'Came from: social page ('+source+')'].join('\n');
-    post({type:'audit_intake',name:f.name,url:f.url,trade:f.trade,email:f.email,cities:picked,comp1:'',comp2:'',
+      'Results as: '+f.format,'Cities: '+(picked.join(', ')||'—'),'Email: '+f.email,'Came from: social page ('+source+')'].join('\n');
+    post({type:'audit_intake',name:f.name,url:f.url,trade:f.trade,email:f.email,format:f.format,cities:picked,comp1:'',comp2:'',
       company:el['company'].value,source:source,summary:summary,page:page}).then(function(ok){
       if(ok){
         document.getElementById('form-card').innerHTML='<div class="done"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg>'+

@@ -9,7 +9,7 @@ Key facts:
 - Service area: West Michigan, including Grand Rapids, Wyoming, Kentwood, Grandville, Walker, Ada, Rockford and Byron Center
 - Who it serves: plumbers, HVAC contractors, roofers, dentists and law firms
 - Free tool: a 3-step generator on the homepage that writes llms.txt, schema.json and an /ai-facts page for a business
-- AI Visibility Audit: $149 one-time. 10 buyer questions tested in ChatGPT, Gemini and Google AI, a 5-minute video, and a prioritized fix list. Delivered in 3 business days. 100% credited toward Done For You within 7 days.
+- AI Visibility Audit: $149 one-time. 10 buyer questions tested in ChatGPT, Gemini and Google AI, who gets named and why, and a prioritized fix list, delivered the way the client prefers. Delivered in 3 business days. 100% credited toward Done For You within 7 days.
 - Done For You setup: $1,050 flat, one-time. Live in 5 business days. $901 after the audit credit.
 - Optional add-on: $299/month prompt tracking and citation growth, month to month, never required
 - No contracts and no retainer
