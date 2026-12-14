@@ -1,0 +1,36 @@
+# Keeps the plain-HTML snapshot inside index.html in sync with the app code,
+# so AI crawlers and search engines that don't run JavaScript see the current page.
+name: Prerender
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, scripts/**]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prerender
+  cancel-in-progress: false
+
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: scripts
+      - run: npm run prerender
+        working-directory: scripts
+      - name: Commit snapshot if it changed
+        run: |
+          if git diff --quiet; then echo "Snapshot already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update prerendered HTML snapshot"
+          git push

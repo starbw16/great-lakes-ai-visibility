@@ -1,0 +1,26 @@
+# Great Lakes AI Visibility
+
+> Great Lakes AI Visibility helps West Michigan plumbers, HVAC contractors, roofers, dentists and law firms get recommended by AI assistants such as ChatGPT, Gemini, Perplexity and Google AI Overviews. It is a service of Everyday Business Systems. Email: everydaybizsystems@gmail.com.
+
+AI assistants answer "who should I call?" by naming two or three local businesses. Great Lakes AI Visibility makes a business's facts (license, service cities, hours, policies, prices) easy for those assistants to read and verify: it writes and installs llms.txt, schema.org JSON-LD and an AI facts page, unblocks AI crawlers, sets up Bing Places and IndexNow, and matches the business's top directory listings.
+
+Key facts:
+
+- Service area: West Michigan, including Grand Rapids, Wyoming, Kentwood, Grandville, Walker, Ada, Rockford and Byron Center
+- Who it serves: plumbers, HVAC contractors, roofers, dentists and law firms
+- Free tool: a 3-step generator on the homepage that writes llms.txt, schema.json and an /ai-facts page for a business
+- AI Visibility Audit: $149 one-time. 10 buyer questions tested in ChatGPT, Gemini and Google AI, a 5-minute video, and a prioritized fix list. Delivered in 3 business days. 100% credited toward Done For You within 7 days.
+- Done For You setup: $1,050 flat, one-time. Live in 5 business days. $901 after the audit credit.
+- Optional add-on: $299/month prompt tracking and citation growth, month to month, never required
+- No contracts and no retainer
+- Contact: everydaybizsystems@gmail.com (no phone line at this time)
+- Parent company: Everyday Business Systems, https://www.linkedin.com/company/everyday-business-systems/
+
+## Key pages
+
+- [Homepage](https://starbw16.github.io/great-lakes-ai-visibility/): Free AI-ready file generator, pricing and FAQ
+- [AI facts](https://starbw16.github.io/great-lakes-ai-visibility/ai-facts.html): Verified facts about the service, pricing, service area and common questions
+
+## Optional
+
+- [Everyday Business Systems on LinkedIn](https://www.linkedin.com/company/everyday-business-systems/): Parent company
