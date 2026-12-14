@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Great Lakes AI Visibility</title>
-<meta name="claude:search" content="A simple landing page for a West Michigan service that helps plumbers, HVAC contractors, roofers, dentists and law firms get recommended by AI assistants. Visitors pick their trade on the first screen, answer three short steps and get llms.txt, JSON-LD schema and an AI facts page to copy, then can book a $149 audit or a $1,050 done-for-you setup. Off-white with deep forest green.">
+<meta name="claude:search" content="A simple landing page for a West Michigan service that helps plumbers, HVAC contractors, roofers, dentists and law firms get recommended by AI assistants. Visitors pick their trade on the first screen, answer three short steps and get llms.txt, JSON-LD schema and an AI facts page to copy, then can book a $149 audit or a $1,050 done-for-you setup. Dark forest green with bright green accents.">
 <meta name="description" content="Get your West Michigan plumbing, HVAC, roofing, dental or law practice recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews. $149 video audit, $1,050 done-for-you setup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>
+(function(){try{var d=document.documentElement;d.dataset.theme=JSON.parse(localStorage.getItem('glai_theme2'))||'dark';d.dataset.palette=JSON.parse(localStorage.getItem('glai_palette2'))||'green'}catch(e){document.documentElement.dataset.theme='dark'}})();
 tailwind.config={theme:{extend:{
   colors:{paper:'var(--bg)',card:'var(--card)',ink:'var(--ink)',muted:'var(--muted)',line:'var(--line)',forest:'var(--forest)',onforest:'var(--onforest)',tint:'var(--tint)',deep:'var(--deep)',ondeep:'var(--ondeep)',warn:'var(--warn)'},
   fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['"Inter Tight"','Inter','system-ui','sans-serif']},
@@ -31,7 +32,7 @@ tailwind.config={theme:{extend:{
 }
 </script>
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
   --bg:light-dark(#FAF9F6,#121311);--card:light-dark(#FFFFFF,#1B1C1A);--ink:light-dark(#18181B,#EDEBE6);
   --muted:light-dark(#52525B,#A8A8A2);--line:light-dark(#E3E1DA,#2D2E2B);--forest:light-dark(#0F5132,#6CC59A);
   --onforest:light-dark(#FFFFFF,#0A1A12);--tint:light-dark(#E8F0EA,#1A2820);--deep:light-dark(#0F5132,#0D2218);
@@ -352,9 +353,8 @@ function Tool({toast,openIntake}){
 }
 
 function ThemeSwitch(){
-  const sys=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  const [t,setT]=useState(()=>store.get('glai_theme',null)||document.documentElement.dataset.theme||sys());
-  useEffect(()=>{document.documentElement.dataset.theme=t;store.set('glai_theme',t)},[t]);
+  const [t,setT]=useState(()=>store.get('glai_theme2',null)||document.documentElement.dataset.theme||'dark');
+  useEffect(()=>{document.documentElement.dataset.theme=t;store.set('glai_theme2',t)},[t]);
   const dark=t==='dark';
   return html`<button type="button" role="switch" aria-checked=${dark} aria-label="Dark look" title=${dark?'Switch to light':'Switch to dark'} onClick=${()=>setT(dark?'light':'dark')}
     className="relative w-[60px] h-[32px] shrink-0 rounded-full border border-line bg-card transition-colors">
@@ -364,8 +364,8 @@ function ThemeSwitch(){
 }
 
 function PaletteSwitch(){
-  const [c,setC]=useState(()=>store.get('glai_palette','green'));
-  useEffect(()=>{document.documentElement.dataset.palette=c;store.set('glai_palette',c)},[c]);
+  const [c,setC]=useState(()=>store.get('glai_palette2','green'));
+  useEffect(()=>{document.documentElement.dataset.palette=c;store.set('glai_palette2',c)},[c]);
   return html`<div role="radiogroup" aria-label="Color" className="flex gap-1.5 shrink-0">
     ${[['green','#0F5132','Green'],['blue','#0032A0','Blue']].map(([k,hex,t])=>html`<button key=${k} type="button" role="radio" aria-checked=${c===k} aria-label=${t} title=${t} onClick=${()=>setC(k)}
       className=${'w-[30px] h-[30px] rounded-full border-2 transition '+(c===k?'border-ink':'border-transparent')}><span className="block w-full h-full rounded-full border-2 border-card" style=${{background:hex}}></span></button>`)}</div>`;
