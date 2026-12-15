@@ -150,7 +150,19 @@ footer .tm{font-size:13px;color:rgba(237,235,230,.55);padding-bottom:28px}
         <div class="chips">
           <label class="pick"><input type="radio" name="plan" value="audit" checked><span>Audit · $149</span></label>
           <label class="pick"><input type="radio" name="plan" value="dfy"><span>Done For You · $1,050</span></label>
+          <label class="pick"><input type="radio" name="plan" value="free"><span>Free</span></label>
         </div></fieldset>
+      <div id="free-box" hidden>
+        <p class="sub" style="margin-top:14px">Do it yourself. Answer 3 quick questions and we write your 3 AI fact files on the spot, with a step-by-step install guide you can hand to your web person.</p>
+        <ul class="points" style="margin-top:4px">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg><span><strong>AI summary</strong> (llms.txt) for ChatGPT and other assistants</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg><span><strong>Facts page</strong> with your license, cities, hours and FAQs</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.1 14.3 3.8 10l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4z"/></svg><span><strong>Business details</strong> code for Google and AI</span></li>
+        </ul>
+        <a class="btn" id="free-go" href="./#start" style="text-decoration:none">Get my 3 free AI fact files</a>
+        <p class="fine">Free. About 2 minutes. Opens on our main page.</p>
+      </div>
+      <div id="paid-box">
       <p class="sub" style="margin-top:14px">Takes 30 seconds. You'll get a confirmation email right away, and we'll follow up before any payment.</p>
       <div class="row two">
         <div><label for="f-name">Business name</label><input id="f-name" class="fld" name="name" required autocomplete="organization"></div>
@@ -170,8 +182,9 @@ footer .tm{font-size:13px;color:rgba(237,235,230,.55);padding-bottom:28px}
       <button type="submit" class="btn" id="send">Send my request</button>
       <p class="msg" id="msg" role="status"></p>
       <p class="fine" id="fine">We only use your email to send your audit. No spam, no sharing.</p>
+      </div>
     </form>
-    <p class="alt">Want to try it yourself first? <a href="./#start">Get your 3 free AI fact files</a></p>
+    <p class="alt" id="alt">Want to try it yourself first? <a href="./#start">Get your 3 free AI fact files</a></p>
   </section>
 </div></main>
 
@@ -218,12 +231,16 @@ footer .tm{font-size:13px;color:rgba(237,235,230,.55);padding-bottom:28px}
 
   var form=document.getElementById('lead'), msg=document.getElementById('msg'), btn=document.getElementById('send');
 
-  // Audit or Done For You. ?plan=dfy in a post link opens with Done For You picked.
+  // Audit, Done For You or Free. ?plan=dfy or ?plan=free in a post link opens with that picked.
   var plans=form.querySelectorAll('input[name=plan]'), fmtSet=document.getElementById('format-set');
-  function isDfy(){return form.querySelector('input[name=plan]:checked').value==='dfy'}
+  function plan(){return form.querySelector('input[name=plan]:checked').value}
+  function isDfy(){return plan()==='dfy'}
   function applyPlan(){
-    var d=isDfy();
-    document.getElementById('form-title').textContent=d?'Request Done For You':'Request your audit';
+    var d=isDfy(), fr=plan()==='free';
+    document.getElementById('form-title').textContent=fr?'Get your 3 free AI fact files':d?'Request Done For You':'Request your audit';
+    document.getElementById('free-box').hidden=!fr;
+    document.getElementById('paid-box').hidden=fr;
+    document.getElementById('alt').hidden=fr;
     fmtSet.hidden=d;
     btn.textContent=d?'Send my Done For You request':'Send my request';
     document.getElementById('fine').textContent=d?'We only use your email to set up your project. No spam, no sharing.':'We only use your email to send your audit. No spam, no sharing.';
@@ -231,6 +248,8 @@ footer .tm{font-size:13px;color:rgba(237,235,230,.55);padding-bottom:28px}
   }
   Array.prototype.forEach.call(plans,function(r){r.addEventListener('change',applyPlan)});
   if(/^(dfy|done|foundation)$/i.test(q.get('plan')||'')){plans[1].checked=true}
+  if(/^free$/i.test(q.get('plan')||'')){plans[2].checked=true}
+  document.getElementById('free-go').addEventListener('click',function(){post({type:'event',event:'social_pick_free',detail:source,page:page})});
   applyPlan();
   document.getElementById('pick-dfy').addEventListener('click',function(){
     plans[1].checked=true;applyPlan();post({type:'event',event:'social_pick_dfy',detail:source,page:page});
