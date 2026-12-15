@@ -1,13 +1,13 @@
 # Great Lakes AI Visibility
 
-> Great Lakes AI Visibility helps West Michigan plumbers, HVAC contractors, roofers, dentists and law firms get recommended by AI assistants such as ChatGPT, Gemini, Perplexity and Google AI Overviews. It is a service of Everyday Business Systems. Email: everydaybizsystems@gmail.com.
+> Great Lakes AI Visibility helps West Michigan plumbers, HVAC contractors, roofers, dentists, law firms and pet groomers get recommended by AI assistants such as ChatGPT, Gemini, Perplexity and Google AI Overviews. It is a service of Everyday Business Systems. Email: everydaybizsystems@gmail.com.
 
 AI assistants answer "who should I call?" by naming two or three local businesses. Great Lakes AI Visibility makes a business's facts (license, service cities, hours, policies, prices) easy for those assistants to read and verify: it writes and installs llms.txt, schema.org JSON-LD and an AI facts page, unblocks AI crawlers, sets up Bing Places and IndexNow, and matches the business's top directory listings.
 
 Key facts:
 
 - Service area: West Michigan, including Grand Rapids, Wyoming, Kentwood, Grandville, Walker, Ada, Rockford and Byron Center
-- Who it serves: plumbers, HVAC contractors, roofers, dentists and law firms
+- Who it serves: plumbers, HVAC contractors, roofers, dentists, law firms and pet groomers
 - Free tool: a 3-step form on the homepage that writes 3 AI fact files for a business: an AI summary (llms.txt), a facts page (/ai-facts) and business details code (schema.json), plus an install guide
 - AI Visibility Audit: $149 one-time. 10 buyer questions tested in ChatGPT, Gemini and Google AI, who gets named and why, and a prioritized fix list, delivered the way the client prefers. Delivered in 3 business days. 100% credited toward Done For You within 7 days.
 - Done For You setup: $1,050 flat, one-time. Live in 5 business days. $901 after the audit credit.
